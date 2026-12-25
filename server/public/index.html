@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>MiawRPC — Studio</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <img id="logo" alt="">
+      <div>
+        <strong>Miaw<span>RPC</span></strong>
+        <small>RICH PRESENCE STUDIO</small>
+      </div>
+    </div>
+    <div class="row">
+      <button id="toggle">Suspendre</button>
+      <button id="clear">Effacer</button>
+      <button class="primary" id="save">Enregistrer</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="status">
+    <div><i id="discordDot"></i><span id="discord">Discord</span></div>
+    <button id="reconnect" class="compact">Reconnecter</button>
+    <div><i id="chromeDot"></i><span id="chrome">Extension</span></div>
+    <div><i id="daemonDot"></i><span id="daemon">Daemon</span></div>
+  </section>
+
+  <div id="error" hidden></div>
+
+  <div class="intro">
+    <div class="eyebrow">PERSONNALISATION</div>
+    <h1>Ta présence, <em>ton style.</em></h1>
+    <p>Musique, films et séries. Une seule présence Discord.</p>
+  </div>
+
+  <div class="layout">
+    <div class="left">
+      <section class="panel">
+        <div class="caption">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg>
+          <h2>Configuration générale</h2>
+        </div>
+
+        <div id="general"></div>
+
+        <details>
+          <summary>Créer mon Application ID Discord</summary>
+          <ol>
+            <li>Ouvre le <a href="https://discord.com/developers/applications" target="_blank" rel="noreferrer">portail développeur Discord</a>.</li>
+            <li>Choisis New Application et donne-lui un nom.</li>
+            <li>Copie Application ID dans General Information, puis enregistre ici.</li>
+          </ol>
+          <p>Ne communique jamais ton token ou ton Client Secret.</p>
+        </details>
+
+        <label class="switch">
+          <span>Démarrage automatique Windows</span>
+          <input type="checkbox" id="startup">
+        </label>
+      </section>
+
+      <section class="panel">
+        <div class="caption">
+          <svg viewBox="0 0 24 24"><path d="M4 18V6l16 6-16 6Z"/></svg>
+          <h2>Modèles d'activité</h2>
+        </div>
+
+        <div class="tabs">
+          <button data-kind="music" class="active">Musique</button>
+          <button data-kind="film">Films</button>
+          <button data-kind="series">Séries</button>
+        </div>
+
+        <div id="editor"></div>
+      </section>
+
+      <section class="panel">
+        <div class="caption">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 4v7h8V4M8 20v-5h8v5"/></svg>
+          <h2>Profils et sauvegardes</h2>
+        </div>
+
+        <div class="row">
+          <input id="presetName" maxlength="60" placeholder="Nom du profil">
+          <button id="presetSave">Sauvegarder</button>
+        </div>
+
+        <div id="presets"></div>
+
+        <div class="row">
+          <button id="export">Exporter JSON</button>
+          <button id="import">Importer JSON</button>
+          <button id="reset" class="danger">Réinitialiser</button>
+        </div>
+
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </section>
+    </div>
+
+    <aside>
+      <section class="panel preview">
+        <div class="previewHead">
+          <div>
+            <div class="eyebrow">APERÇU DISCORD</div>
+            <h2>Activité en cours</h2>
+          </div>
+          <span class="badge">LIVE</span>
+        </div>
+        <div class="discordCard">
+          <div class="discordTop"><span class="discordMark">◉</span><strong>Miaw TV</strong><span class="discordActivity">En cours</span></div>
+          <div class="activityBody">
+            <div class="artWrap"><img id="previewArt" alt=""><span id="previewPause" hidden>Ⅱ</span></div>
+            <div class="activityText">
+              <strong id="previewName">MiawRPC</strong>
+              <span id="previewDetails">Configure ton Application ID</span>
+              <span id="previewState">Ta présence apparaîtra ici</span>
+              <div class="previewButtons"><span>▶ Regarder</span><span>Ajouter</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="nowPlaying"><i id="mediaDot"></i><div><strong id="mediaTitle">Aucune lecture détectée</strong><span id="mediaMeta">Ouvre Miaw.tv dans Chrome</span></div><button id="test" class="primary">Tester</button></div>
+      </section>
+      <section class="panel tips">
+        <div class="caption"><h2>À propos</h2></div>
+        <p>MiawRPC fonctionne localement. Le Client ID est celui de ton application Discord ; aucun token ni Client Secret n'est demandé.</p>
+        <a href="https://discord.com/developers/applications" target="_blank" rel="noreferrer">Portail développeur Discord ↗</a>
+      </section>
+    </aside>
+  </div>
+  <footer>MiawRPC · présence locale pour Miaw TV</footer>
+</main>
+<script src="/core.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
