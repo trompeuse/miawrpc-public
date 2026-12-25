@@ -19,7 +19,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-call npm.cmd install --omit=dev
+call npm.exe install --omit=dev
 if errorlevel 1 (
   echo Echec de npm install. Verifie la connexion reseau et le journal ci-dessus.
   pause
