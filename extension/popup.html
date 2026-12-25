@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+body{width:290px;background:#0e1013;color:#eee;font:14px Segoe UI,sans-serif;padding:17px}
+h2{color:#c1da94;margin:0 0 15px}
+p{color:#adb4bd;line-height:1.5}
+button{background:#c1da94;color:#111;border:0;padding:12px;border-radius:10px;width:100%;font-weight:700;cursor:pointer;margin:5px 0}
+button:disabled{opacity:.5}
+#domains{font-size:11px;overflow-wrap:anywhere;color:#c1da94}
+</style>
+</head>
+<body>
+<h2>MiawRPC</h2>
+<p id="status">Vérification du daemon…</p>
+<button id="config">Ouvrir la configuration</button>
+<p>Les lecteurs vidéo externes nécessitent une autorisation par domaine.</p>
+<div id="domains"></div>
+<button id="allow" disabled>Autoriser les lecteurs détectés</button>
+<script src="popup.js"></script>
+</body>
+</html>
